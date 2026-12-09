@@ -39,7 +39,8 @@ function detectInitialLanguage() {
     const langs = navigator.languages && navigator.languages.length
         ? navigator.languages
         : [navigator.language || ''];
-    if (langs.some(l => /^zh\b/i.test(l))) return 'zh';
+    // 只看首选语言 (第一个), 英文首选、中文只是备选的人看英文
+    if (/^zh\b/i.test(langs[0] || '')) return 'zh';
 
     try {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
