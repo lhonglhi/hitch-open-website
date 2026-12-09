@@ -32,24 +32,8 @@ let isShowingAll = false;
 // navigator.languages is both instant and a better signal than IP: a Chinese
 // reader abroad still wants Chinese. Time zone is the fallback for the case where
 // the browser is set to English but the machine sits in mainland China.
+// 默认一律英文 (老板定, 2026-12-08): 不识别浏览器语言 / 时区, 也不记偏好; 手动切换只管当前页面
 function detectInitialLanguage() {
-    const saved = localStorage.getItem('userLang');
-    if (saved === 'zh' || saved === 'en') return saved;
-
-    const langs = navigator.languages && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || ''];
-    // 只看首选语言 (第一个), 英文首选、中文只是备选的人看英文
-    if (/^zh\b/i.test(langs[0] || '')) return 'zh';
-
-    try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        if (['Asia/Shanghai', 'Asia/Chongqing', 'Asia/Chungking',
-             'Asia/Harbin', 'Asia/Urumqi', 'Asia/Kashgar'].includes(tz)) return 'zh';
-    } catch (e) {
-        /* Intl 不可用时按英文处理 */
-    }
-
     return 'en';
 }
 
@@ -1072,7 +1056,6 @@ function toggleAllCommitteeCards() {
 // Language switching
 function switchLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem('userLang', lang);
     applyLanguageUI(lang);
 
     // Update static content
