@@ -4254,3 +4254,14 @@
 .hope-opensource { text-align: center; margin-top: 32px; }
 .hope-gh-btn { display: inline-block; padding: 14px 36px; border: 2px solid currentColor; border-radius: 50px; font-weight: 600; text-decoration: none; color: inherit; transition: all 0.3s; }
 .hope-gh-btn:hover { background: #000; color: #fff; border-color: #000; }
+
+.open-source { background: #000; }
+.open-source .os-sub { text-align: center; margin: -30px auto 48px; max-width: 760px; }
+.os-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.os-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 28px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; text-decoration: none; transition: all 0.3s; }
+.os-row:hover { border-color: var(--color-primary); background: rgba(255,255,255,0.06); }
+.os-name { font-family: ui-monospace, Menlo, monospace; font-size: 18px; }
+.os-meta { color: #888; font-size: 15px; }
+.os-more { text-align: center; margin-top: 40px; }
+.open-source .hope-gh-btn:hover { background: #fff; color: #000; border-color: #fff; }
+@media (max-width: 700px) { .os-row { padding: 16px 18px; } .os-name { font-size: 15px; } }
